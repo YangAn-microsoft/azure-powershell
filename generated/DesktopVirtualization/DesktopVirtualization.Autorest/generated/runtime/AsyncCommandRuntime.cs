@@ -780,6 +780,10 @@ namespace Microsoft.Azure.PowerShell.Cmdlets.DesktopVirtualization.Runtime.Power
                 // }
                 throw ProcessRecordAsyncTask.Exception;
             }
+            if (ProcessRecordAsyncTask.IsCanceled)
+            {
+                ProcessRecordAsyncTask.GetAwaiter().GetResult();
+            }
         }
         public Microsoft.Azure.PowerShell.Cmdlets.DesktopVirtualization.Runtime.SendAsyncStep Wrap(Microsoft.Azure.PowerShell.Cmdlets.DesktopVirtualization.Runtime.SendAsyncStep func) => func.Target.GetType().Name != "Closure" ? func : (p1, p2, p3) => ExecuteSync<System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage>>(() => func(p1, p2, p3));
         public System.Collections.Generic.IEnumerable<Microsoft.Azure.PowerShell.Cmdlets.DesktopVirtualization.Runtime.SendAsyncStep> Wrap(System.Collections.Generic.IEnumerable<Microsoft.Azure.PowerShell.Cmdlets.DesktopVirtualization.Runtime.SendAsyncStep> funcs) => funcs?.Select(Wrap);

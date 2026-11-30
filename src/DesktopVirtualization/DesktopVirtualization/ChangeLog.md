@@ -18,6 +18,7 @@
         - Additional information about change #1
 -->
 ## Upcoming Release
+* Fixed HTTP timeouts being silently ignored by generated cmdlets, including `Get-AzWvdUserSession`, so errors honor `-ErrorAction Stop`.
 
 ## Version 6.0.0
 * Upgraded API version to 2025-10-10
